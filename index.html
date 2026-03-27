@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadeau surprise</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe3ec, #e0f7ff);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .scene {
+      position: relative;
+    }
+
+    /* CADEAU IMAGE */
+    .gift {
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gift:hover {
+      transform: scale(1.05);
+    }
+
+    .gift img {
+      width: 200px;
+    }
+
+    /* PHOTO CACHEE */
+    .photo {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .photo img {
+      width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /* ETAT OUVERT */
+    .opened .photo {
+      transform: translateX(-50%) translateY(-120px);
+      opacity: 1;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Clique sur le cadeau 🎁 ( Je t'aime Manon ❤️) </h1>
+
+  <div class="scene" id="scene">
+
+    <!-- PHOTO QUI SORT -->
+    <div class="photo">
+      <img src="photo.png" alt="Photo" />
+    </div>
+
+    <!-- CADEAU IMAGE -->
+    <div class="gift" id="gift">
+      <img src="cadeau.png" alt="Cadeau" />
+    </div>
+
+  </div>
+
+  <script>
+    const gift = document.getElementById("gift");
+    const scene = document.getElementById("scene");
+
+    gift.addEventListener("click", () => {
+      scene.classList.add("opened");
+    });
+
+    function reset() {
+      scene.classList.remove("opened");
+    }
+  </script>
+
+</body>
+</html>
